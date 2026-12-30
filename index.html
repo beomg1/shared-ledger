@@ -24,7 +24,9 @@ h2{font-size:18px;margin:36px 0 12px;font-weight:700}
 .top{padding-bottom:0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
 .hd{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
 .mnav{display:flex;align-items:center;gap:6px}
+.mnav .mpick{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:1;min-width:7.5em;cursor:pointer}
 .mnav b{font-size:20px;min-width:7.5em;text-align:center;white-space:nowrap}
+.mnav .mpick input[type=month]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;min-height:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 14px;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -140,7 +142,7 @@ window.FIREBASE_CONFIG = {
 <header class="band top">
   <div class="hd">
     <h1>가계부</h1>
-    <div class="mnav"><button id="prev" aria-label="이전 달">‹</button><b id="mlab"></b><button id="next" aria-label="다음 달">›</button><button id="thism" class="ghost">이번 달</button></div>
+    <div class="mnav"><button id="prev" aria-label="이전 달">‹</button><span class="mpick" title="눌러서 연·월 선택"><b id="mlab"></b><input type="month" id="mpick" aria-label="연·월 선택"></span><button id="next" aria-label="다음 달">›</button><button id="thism" class="ghost">이번 달</button></div>
   </div>
   <nav class="tabs scroll">
     <button data-tab="sum" class="on">요약</button><button data-tab="card">카드·지출</button><button data-tab="inc">부가수입</button><button data-tab="sav">저금</button><button data-tab="fix">고정 항목</button><button data-tab="set">설정</button>
@@ -249,7 +251,6 @@ window.FIREBASE_CONFIG = {
 </section>
 
 <section id="v-fix" class="band view" hidden>
-  <p class="note" style="margin-top:0">한 번 등록하면 시작월부터 종료월까지 매달 자동 계산됨. 날짜가 아직 안 지난 항목은 ‘예정’ 표시와 함께 연하게 보임.</p>
   <div class="sortbar" id="fix-sort">
     <span>정렬:</span>
     <button type="button" data-act="fixsort" data-s="day" class="on">날짜순</button>
@@ -484,7 +485,7 @@ function fillStatic(){
   $('#acclist').innerHTML=uniq([...S.savings.map(s=>s.account),...S.fixed.filter(f=>f.type==='saving').map(f=>f.name)]);
   const f=$('#f-set');if(!f.contains(document.activeElement)){f.elements.p1.value=S.names.p1;f.elements.p2.value=S.names.p2;f.elements.cats.value=S.cats.join(', ');f.elements.cards.value=S.cards.join(', ');f.elements.methods.value=S.methods.join(', ')}
 }
-function render(){$('#mlab').textContent=mLab(S.month);renderSum();renderCard();renderInc();renderSav();renderFix()}
+function render(){$('#mlab').textContent=mLab(S.month);if($('#mpick'))$('#mpick').value=S.month;renderSum();renderCard();renderInc();renderSav();renderFix()}
 
 function defDate(){return S.month===today.slice(0,7)?today:`${S.month}-01`}
 function resetForm(id){const f=$('#'+id),E=f.elements;const cat=E.category?E.category.value:null,cd=E.card?E.card.value:null;f.reset();E.id.value='';E.date.value=defDate();if(cat)E.category.value=cat;if(cd!=null)E.card.value=cd;
@@ -568,6 +569,8 @@ $('#toast-b').addEventListener('click',()=>{if(undoFn)undoFn();$('#toast').hidde
 $('#prev').addEventListener('click',()=>setMonth(addM(S.month,-1)));
 $('#next').addEventListener('click',()=>setMonth(addM(S.month,1)));
 $('#thism').addEventListener('click',()=>setMonth(today.slice(0,7)));
+$('#mpick').addEventListener('change',e=>{if(/^\d{4}-\d{2}$/.test(e.target.value))setMonth(e.target.value)});
+$('.mpick').addEventListener('click',()=>{const el=$('#mpick');if(el&&typeof el.showPicker==='function'){try{el.showPicker()}catch(e){}}});
 $('#f-set').addEventListener('submit',async ev=>{ev.preventDefault();const E=ev.target.elements;
   const cats=[...new Set(E.cats.value.split(',').map(s=>s.trim()).filter(Boolean))].slice(0,40);
   const lst=v=>[...new Set(v.split(',').map(s=>s.trim()).filter(Boolean))].slice(0,40);
