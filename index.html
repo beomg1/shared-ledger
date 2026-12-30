@@ -93,7 +93,7 @@ legend{font-size:14px;color:var(--mute);padding:0;margin-bottom:4px}
 .row{display:grid;grid-template-columns:4.2em auto minmax(0,1fr) auto 44px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .row:hover{background:var(--soft)}
 .row .d{color:var(--mute);font-size:14px;white-space:nowrap}
-.row .t{overflow:hidden}.row .t div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t{overflow:hidden}.row .t div{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .t div>span:last-child{overflow:hidden;text-overflow:ellipsis}
 .row .t small{color:var(--mute);font-size:13px}
 .row .a{font-weight:700;white-space:nowrap;text-align:right}
 .row .x{border:0;background:none;color:var(--mute);font-size:20px;padding:0}
@@ -101,7 +101,7 @@ legend{font-size:14px;color:var(--mute);padding:0;margin-bottom:4px}
 .pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;justify-self:start}
 .w-p1{background:var(--sky);color:var(--skyInk)}.w-p2{background:var(--pink);color:var(--pinkInk)}.w-shared{background:var(--lav);color:var(--lavInk)}
 .sumline{display:flex;justify-content:space-between;padding:14px 0;font-weight:700}
-.secthd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:36px 0 8px}.secthd h2{margin:0}
+.secthd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:36px 0 8px}.secthd h2{margin:0}.secthd button{white-space:nowrap;flex:none}
 .note{font-size:14px;color:var(--mute);margin:8px 0 0}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;padding:5vh 12px;z-index:20;overflow-y:auto}
 .sheet{background:var(--bg);border-radius:14px;padding:22px;width:min(560px,100%)}
@@ -118,15 +118,15 @@ legend{font-size:14px;color:var(--mute);padding:0;margin-bottom:4px}
 .sortbar button{min-height:34px;padding:0 11px;font-size:13px;border-radius:999px}
 .sortbar button.on{background:var(--acc);color:var(--accInk);border-color:var(--acc);font-weight:700}
 .quick-box{background:var(--soft);border-radius:12px;padding:16px 18px;margin-bottom:18px}
-.quick-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.quick-hd h3{margin:0;font-size:15px;font-weight:700}
-.quick-hd button{min-height:34px;padding:0 10px;font-size:13px}
+.quick-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.quick-hd h3{margin:0;font-size:15px;font-weight:700;flex:1 1 200px}
+.quick-hd button{min-height:36px;padding:0 12px;font-size:13px;white-space:nowrap;flex:none}
 .quick-grid{display:flex;flex-wrap:wrap;gap:8px}
 .qbtn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:14px}
 .qbtn b{font-weight:700}
 .qbtn small{color:var(--mute);font-size:12px}
 .qbtn .qx{border:0;background:none;color:var(--mute);padding:0 0 0 4px;min-height:auto;font-size:16px;line-height:1}
-@media(max-width:600px){.top{padding-top:14px}.hd{gap:8px}.mnav{width:100%}.mnav b{flex:1;min-width:0;font-size:18px}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:10px}.tabs button{min-height:42px;padding:0 4px;font-size:15px}.hero,.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:3.2em minmax(0,1fr) auto 32px;gap:6px 8px;padding:10px 0}.row .pill{display:inline-block;grid-column:2;grid-row:1;margin-bottom:2px;font-size:11px;padding:2px 7px}.row .d{grid-column:1;grid-row:1 / span 2;align-self:center}.row .t{grid-column:2;grid-row:2}.row .a{grid-column:3;grid-row:1 / span 2;align-self:center;font-size:15px}.row .x{grid-column:4;grid-row:1 / span 2;align-self:center}.tb{height:130px}.bar{grid-template-columns:5.5em minmax(0,1fr) auto}}
+@media(max-width:600px){.top{padding-top:14px}.hd{gap:8px}.mnav{width:100%}.mnav b{flex:1;min-width:0;font-size:18px}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:10px}.tabs button{min-height:42px;padding:0 4px;font-size:15px}.hero,.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:2.9em minmax(0,1fr) auto 28px;gap:3px 8px;padding:9px 0;align-items:center}.row .d{grid-column:1;grid-row:1 / span 2;align-self:center;font-size:13px}.row .t{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;gap:2px;min-width:0}.row .t>div{display:flex;align-items:center;gap:6px;min-width:0}.row .pill{display:inline-flex;align-items:center;flex:none;grid-column:auto;grid-row:auto;margin:0;font-size:11px;padding:1px 7px}.row .t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}.row .a{grid-column:3;grid-row:1 / span 2;align-self:center;font-size:15px}.row .x{grid-column:4;grid-row:1 / span 2;align-self:center}.tb{height:130px}.bar{grid-template-columns:5.5em minmax(0,1fr) auto}}
 @media(prefers-reduced-motion:no-preference){.tb i,.bar .tr i{transition:height .4s ease,width .4s ease}}
 </style>
 <script>
@@ -417,7 +417,7 @@ function entryRow(e,col){const d=e.date?`${e.date.slice(5,7)}.${e.date.slice(8,1
   const out=col==='savings'&&e.kind==='out';
   const title=col==='savings'?(e.account||'저금')+(out?' (뺌)':''):(e.desc||e.category||'(내용 없음)');
   const sub=(col==='savings'?[e.memo]:[e.category,e.card,e.memo]).filter(Boolean).map(esc).join(' · ');
-  return `<div class="row" data-act="edit" data-col="${col}" data-id="${esc(e.id)}"><span class="d">${d}</span>${pill(e.who)}<div class="t"><div>${esc(title)}</div>${sub?`<small>${sub}</small>`:''}</div><span class="a${out?' neg':''}">${out?'−':''}${won(+e.amount||0)}</span><button class="x" data-act="del" data-col="${col}" data-id="${esc(e.id)}" aria-label="삭제">×</button></div>`}
+  return `<div class="row" data-act="edit" data-col="${col}" data-id="${esc(e.id)}"><span class="d">${d}</span><div class="t"><div>${pill(e.who)}<span>${esc(title)}</span></div>${sub?`<small>${sub}</small>`:''}</div><span class="a${out?' neg':''}">${out?'−':''}${won(+e.amount||0)}</span><button class="x" data-act="del" data-col="${col}" data-id="${esc(e.id)}" aria-label="삭제">×</button></div>`}
 const ensure=(sel,v)=>{if(v&&![...sel.options].some(o=>o.value===v))sel.insertAdjacentHTML('beforeend',`<option>${esc(v)}</option>`);sel.value=v||''};
 const sortD=(a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0);
 function renderCard(){
@@ -438,7 +438,7 @@ function fixRow(f){
   const pend=on&&isPendingFix(f);
   const tag=on?(pend?`<span class="badge-pend">예정</span>`:''):(f.start&&f.start>S.month?' · 시작 전':' · 종료');
   const sub=[f.day?`매월 ${+f.day}일`:'',f.method,`${f.start||'처음'} ~ ${f.end||'계속'}`,f.memo].filter(Boolean).map(esc).join(' · ');
-  return `<div class="row${on?(pend?' pending':''):' off'}" data-act="editfix" data-id="${esc(f.id)}"><span class="d">${f.day?`${+f.day}일`:''}</span>${pill(f.who)}<div class="t"><div>${esc(f.name)}${tag}</div><small>${sub}</small></div><span class="a">${won(+f.amount||0)}</span><span></span></div>`;
+  return `<div class="row${on?(pend?' pending':''):' off'}" data-act="editfix" data-id="${esc(f.id)}"><span class="d">${f.day?`${+f.day}일`:''}</span><div class="t"><div>${pill(f.who)}<span>${esc(f.name)}${tag}</span></div><small>${sub}</small></div><span class="a">${won(+f.amount||0)}</span><span></span></div>`;
 }
 const whoOrd=f=>WHO.indexOf(f.who);
 function renderInc(){
