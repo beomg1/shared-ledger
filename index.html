@@ -110,7 +110,23 @@ legend{font-size:14px;color:var(--mute);padding:0;margin-bottom:4px}
 .chk input{min-height:auto;width:20px;height:20px;margin-top:2px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;z-index:30;max-width:calc(100% - 24px)}
 .toast button{background:none;color:var(--barE);border:0;font-weight:700}
-@media(max-width:600px){.top{padding-top:14px}.hd{gap:8px}.mnav{width:100%}.mnav b{flex:1;min-width:0;font-size:18px}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:10px}.tabs button{min-height:42px;padding:0 4px;font-size:15px}.hero,.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:3.6em minmax(0,1fr) auto 36px}.row .pill{display:none}.tb{height:130px}.bar{grid-template-columns:5.5em minmax(0,1fr) auto}}
+.row.pending{opacity:.52}
+.row.pending .a{font-weight:500}
+.badge-pend{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px;background:var(--soft);color:var(--mute);border:1px solid var(--line);margin-left:4px;vertical-align:1px}
+.sortbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:12px 0 8px}
+.sortbar span{font-size:13px;color:var(--mute);margin-right:2px}
+.sortbar button{min-height:34px;padding:0 11px;font-size:13px;border-radius:999px}
+.sortbar button.on{background:var(--acc);color:var(--accInk);border-color:var(--acc);font-weight:700}
+.quick-box{background:var(--soft);border-radius:12px;padding:16px 18px;margin-bottom:18px}
+.quick-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.quick-hd h3{margin:0;font-size:15px;font-weight:700}
+.quick-hd button{min-height:34px;padding:0 10px;font-size:13px}
+.quick-grid{display:flex;flex-wrap:wrap;gap:8px}
+.qbtn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:14px}
+.qbtn b{font-weight:700}
+.qbtn small{color:var(--mute);font-size:12px}
+.qbtn .qx{border:0;background:none;color:var(--mute);padding:0 0 0 4px;min-height:auto;font-size:16px;line-height:1}
+@media(max-width:600px){.top{padding-top:14px}.hd{gap:8px}.mnav{width:100%}.mnav b{flex:1;min-width:0;font-size:18px}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:10px}.tabs button{min-height:42px;padding:0 4px;font-size:15px}.hero,.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:3.2em minmax(0,1fr) auto 32px;gap:6px 8px;padding:10px 0}.row .pill{display:inline-block;grid-column:2;grid-row:1;margin-bottom:2px;font-size:11px;padding:2px 7px}.row .d{grid-column:1;grid-row:1 / span 2;align-self:center}.row .t{grid-column:2;grid-row:2}.row .a{grid-column:3;grid-row:1 / span 2;align-self:center;font-size:15px}.row .x{grid-column:4;grid-row:1 / span 2;align-self:center}.tb{height:130px}.bar{grid-template-columns:5.5em minmax(0,1fr) auto}}
 @media(prefers-reduced-motion:no-preference){.tb i,.bar .tr i{transition:height .4s ease,width .4s ease}}
 </style>
 <script>
@@ -175,6 +191,10 @@ window.FIREBASE_CONFIG = {
 </section>
 
 <section id="v-inc" class="band view" hidden>
+  <div class="quick-box">
+    <div class="quick-hd"><h3>빠른 부가수입 (누르면 오늘 날짜로 바로 추가)</h3><button type="button" id="btn-add-qinc">+ 버튼 추가</button></div>
+    <div id="l-qinc" class="quick-grid"></div>
+  </div>
   <form id="f-inc" class="entry">
     <h2>부가수입 입력</h2>
     <input type="hidden" name="id">
@@ -229,7 +249,14 @@ window.FIREBASE_CONFIG = {
 </section>
 
 <section id="v-fix" class="band view" hidden>
-  <p class="note" style="margin-top:0">한 번 등록하면 시작월부터 종료월까지 매달 자동 계산됨. 흐리게 보이는 항목은 선택한 달에 해당하지 않음.</p>
+  <p class="note" style="margin-top:0">한 번 등록하면 시작월부터 종료월까지 매달 자동 계산됨. 날짜가 아직 안 지난 항목은 ‘예정’ 표시와 함께 연하게 보임.</p>
+  <div class="sortbar" id="fix-sort">
+    <span>정렬:</span>
+    <button type="button" data-act="fixsort" data-s="day" class="on">날짜순</button>
+    <button type="button" data-act="fixsort" data-s="amtDesc">금액 높은순</button>
+    <button type="button" data-act="fixsort" data-s="amtAsc">금액 낮은순</button>
+    <button type="button" data-act="fixsort" data-s="who">대상별</button>
+  </div>
   <div class="secthd"><h2>고정수입</h2><button data-act="addfix" data-type="income">+ 고정수입 추가</button></div>
   <div id="l-fi"></div>
   <div class="secthd"><h2>고정지출</h2><button data-act="addfix" data-type="expense">+ 고정지출 추가</button></div>
@@ -283,6 +310,23 @@ window.FIREBASE_CONFIG = {
     </form>
   </div>
 </div>
+<div id="ov-q" class="ov" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="q-t">
+    <form id="f-qinc">
+      <h2 id="q-t">빠른 부가수입 버튼 추가</h2>
+      <div class="grid">
+        <label>명칭<input name="desc" required placeholder="예: 알바, 배당, 임대수익" autocomplete="off"></label>
+        <label>고정 금액(원)<input name="amount" inputmode="numeric" required placeholder="0" autocomplete="off"></label>
+        <fieldset class="seg wide"><legend>받은 사람</legend>
+          <label><input type="radio" name="who" value="p1" checked><span data-n="p1"></span></label>
+          <label><input type="radio" name="who" value="p2"><span data-n="p2"></span></label>
+        </fieldset>
+        <label class="wide">메모 (선택)<input name="memo" autocomplete="off"></label>
+      </div>
+      <div class="acts"><button class="pri" type="submit">버튼 저장</button><button type="button" class="ghost" data-act="closeq">닫기</button></div>
+    </form>
+  </div>
+</div>
 <div id="toast" class="toast" hidden><span id="toast-m"></span><button id="toast-b" type="button">되돌리기</button></div>
 
 <script>
@@ -300,7 +344,7 @@ const num=v=>+String(v||'').replace(/[^\d]/g,'')||0;
 const DEF=['식비','외식','카페·간식','생활용품','교통','쇼핑','의료','문화·여가','경조사','기타'];
 const WHO=['shared','p1','p2'];
 const DEFC=['신한카드','국민카드','현금','계좌이체'],DEFM=['자동이체','카드결제','계좌이체','현금'];
-const S={month:today.slice(0,7),names:{p1:'범',p2:'파트너'},cats:DEF.slice(),cards:DEFC.slice(),methods:DEFM.slice(),entries:[],fixed:[],savings:[],tab:'sum',who:'all'};
+const S={month:today.slice(0,7),names:{p1:'범',p2:'파트너'},cats:DEF.slice(),cards:DEFC.slice(),methods:DEFM.slice(),entries:[],fixed:[],savings:[],quickInc:[],tab:'sum',who:'all',fixSort:'day'};
 let db=null,unsubE=null,undoFn=null,toastT=null;
 const nm=w=>w==='shared'?'공용':(S.names[w]||w);
 const pill=w=>`<span class="pill w-${esc(w)}">${esc(nm(w))}</span>`;
@@ -382,14 +426,31 @@ function renderCard(){
   const list=S.entries.filter(e=>e.type==='card'&&e.month===S.month&&(S.who==='all'||e.who===S.who)).sort(sortD);
   $('#l-card').innerHTML=list.length?`<div class="sumline"><span>${list.length}건</span><span>${won(list.reduce((s,e)=>s+(+e.amount||0),0))}</span></div>`+list.map(e=>entryRow(e,'entries')).join(''):'<p class="empty">이 달 카드·지출 내역 없음. 위에서 첫 내역 입력.</p>';
 }
-function fixRow(f){const on=active(f,S.month);const tag=on?'':(f.start&&f.start>S.month?' · 예정':' · 종료');
+function isPendingFix(f){
+  const curYM=today.slice(0,7);
+  if(!active(f,S.month))return false;
+  if(S.month>curYM)return true;
+  if(S.month===curYM && f.day && +f.day > now.getDate())return true;
+  return false;
+}
+function fixRow(f){
+  const on=active(f,S.month);
+  const pend=on&&isPendingFix(f);
+  const tag=on?(pend?`<span class="badge-pend">예정</span>`:''):(f.start&&f.start>S.month?' · 시작 전':' · 종료');
   const sub=[f.day?`매월 ${+f.day}일`:'',f.method,`${f.start||'처음'} ~ ${f.end||'계속'}`,f.memo].filter(Boolean).map(esc).join(' · ');
-  return `<div class="row${on?'':' off'}" data-act="editfix" data-id="${esc(f.id)}"><span class="d">${f.day?`${+f.day}일`:''}</span>${pill(f.who)}<div class="t"><div>${esc(f.name)}${tag}</div><small>${sub}</small></div><span class="a">${won(+f.amount||0)}</span><span></span></div>`}
+  return `<div class="row${on?(pend?' pending':''):' off'}" data-act="editfix" data-id="${esc(f.id)}"><span class="d">${f.day?`${+f.day}일`:''}</span>${pill(f.who)}<div class="t"><div>${esc(f.name)}${tag}</div><small>${sub}</small></div><span class="a">${won(+f.amount||0)}</span><span></span></div>`;
+}
 const whoOrd=f=>WHO.indexOf(f.who);
 function renderInc(){
+  const qEl=$('#l-qinc');
+  if(qEl){
+    qEl.innerHTML=S.quickInc.length
+      ?S.quickInc.map(q=>`<div class="qbtn" data-act="runq" data-id="${esc(q.id)}" role="button" tabindex="0"><span>${pill(q.who)} <b>${esc(q.desc)}</b> <small>${won(+q.amount||0)}</small></span><button type="button" class="qx" data-act="delq" data-id="${esc(q.id)}" aria-label="삭제">×</button></div>`).join('')
+      :'<p class="empty" style="margin:0">자주 들어오는 정액 부가수입을 버튼으로 등록해 두면 누를 때 오늘 날짜로 바로 저장됨.</p>';
+  }
   const list=S.entries.filter(e=>e.type==='income'&&e.month===S.month).sort(sortD);
   $('#l-inc').innerHTML=list.length?list.map(e=>entryRow(e,'entries')).join(''):'<p class="empty">이 달 부가수입 없음.</p>';
-  const fi=S.fixed.filter(f=>f.type==='income'&&active(f,S.month));
+  const fi=S.fixed.filter(f=>f.type==='income'&&active(f,S.month)).sort((a,b)=>(+a.day||99)-(+b.day||99));
   $('#l-incfix').innerHTML=fi.length?fi.map(fixRow).join(''):'<p class="empty">등록된 고정수입 없음.</p>';
 }
 function renderSav(){
@@ -400,8 +461,16 @@ function renderSav(){
   $('#b-acc').innerHTML=bars(sav(S.month).acc,`${mLab(S.month)}까지 쌓인 저금 없음.`);
 }
 function renderFix(){
-  const srt=a=>a.sort((x,y)=>(active(y,S.month)-active(x,S.month))||(whoOrd(x)-whoOrd(y))||(+x.day||99)-(+y.day||99));
-  const by=t=>srt(S.fixed.filter(f=>(f.type||'expense')===t));
+  document.querySelectorAll('#fix-sort button').forEach(b=>b.classList.toggle('on',b.dataset.s===S.fixSort));
+  const cmp=(x,y)=>{
+    const act=(active(y,S.month)-active(x,S.month));
+    if(act)return act;
+    if(S.fixSort==='amtDesc')return (+y.amount||0)-(+x.amount||0);
+    if(S.fixSort==='amtAsc')return (+x.amount||0)-(+y.amount||0);
+    if(S.fixSort==='who')return (whoOrd(x)-whoOrd(y))||((+x.day||99)-(+y.day||99));
+    return ((+x.day||99)-(+y.day||99))||(whoOrd(x)-whoOrd(y));
+  };
+  const by=t=>S.fixed.filter(f=>(f.type||'expense')===t).sort(cmp);
   const fi=by('income'),fx=by('expense'),fs=by('saving');
   $('#l-fi').innerHTML=fi.length?fi.map(fixRow).join(''):'<p class="empty">월급처럼 매달 들어오는 돈 등록.</p>';
   $('#l-fx').innerHTML=fx.length?fx.map(fixRow).join(''):'<p class="empty">관리비, 통신비, 보험료처럼 매달 나가는 돈 등록.</p>';
@@ -409,7 +478,7 @@ function renderFix(){
 }
 function fillStatic(){
   document.querySelectorAll('[data-n]').forEach(s=>s.textContent=S.names[s.dataset.n]);
-  const fill=(q,list,blank)=>document.querySelectorAll(q).forEach(sel=>{const v=sel.value;sel.innerHTML=(blank?'<option value="">선택 안 함</option>':'')+list.map(c=>`<option>${esc(c)}</option>`).join('');if(list.includes(v)||(blank&&v===''))sel.value=v});
+  const fill=(q,list,blank)=>document.querySelectorAll(q).forEach(sel=>{const html=(blank?'<option value="">선택 안 함</option>':'')+list.map(c=>`<option>${esc(c)}</option>`).join('');if(sel.innerHTML===html||document.activeElement===sel)return;const v=sel.value;sel.innerHTML=html;if(list.includes(v)||(blank&&v===''))sel.value=v});
   fill('.catsel',S.cats);fill('.cardsel',S.cards,true);fill('.methsel',S.methods,true);
   const uniq=a=>[...new Set(a.filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('');
   $('#acclist').innerHTML=uniq([...S.savings.map(s=>s.account),...S.fixed.filter(f=>f.type==='saving').map(f=>f.name)]);
@@ -465,6 +534,13 @@ document.addEventListener('click',async ev=>{const t=ev.target.closest('[data-ac
   if(t.dataset.tab){setTab(t.dataset.tab);return}
   const a=t.dataset.act,col=t.dataset.col,src=col==='savings'?S.savings:S.entries;
   if(a==='who'){S.who=t.dataset.w;renderCard()}
+  else if(a==='fixsort'){S.fixSort=t.dataset.s;renderFix()}
+  else if(a==='closeq')$('#ov-q').hidden=true;
+  else if(a==='delq'){ev.stopPropagation();const q=S.quickInc.find(x=>x.id===t.dataset.id);if(!q||!db)return;
+    if(await del(db.collection('quickInc').doc(q.id)))toast(`${q.desc} 버튼 삭제함.`)}
+  else if(a==='runq'){const q=S.quickInc.find(x=>x.id===t.dataset.id);if(!q||!db)return;
+    const d={date:today,month:today.slice(0,7),who:q.who||'p1',amount:+q.amount||0,type:'income',desc:q.desc||'',memo:q.memo||'',at:Date.now()};
+    if(await put(db.collection('entries').doc(),d))toast(`${q.desc} (${won(d.amount)}) 오늘 날짜로 추가함.`)}
   else if(a==='del'){ev.stopPropagation();const e=src.find(x=>x.id===t.dataset.id);if(!e||!db)return;const{id,...data}=e;
     if(await del(db.collection(col).doc(id)))toast(`${e.desc||e.account||'내역'} 삭제함.`,()=>put(db.collection(col).doc(id),data))}
   else if(a==='edit'){const e=src.find(x=>x.id===t.dataset.id);if(!e)return;const fid=col==='savings'?'f-sav':(e.type==='card'?'f-card':'f-inc');const f=$('#'+fid),E=f.elements;
@@ -481,6 +557,12 @@ document.addEventListener('click',async ev=>{const t=ev.target.closest('[data-ac
     if(await del(db.collection('fixed').doc(id))){$('#ov').hidden=true;toast('고정 항목 삭제함.',()=>put(db.collection('fixed').doc(id),data))}}
 });
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')$('#ov').hidden=true});
+$('#ov-q').addEventListener('click',e=>{if(e.target.id==='ov-q')$('#ov-q').hidden=true});
+$('#btn-add-qinc').addEventListener('click',()=>{$('#f-qinc').reset();$('#ov-q').hidden=false;$('#f-qinc').elements.desc.focus()});
+$('#f-qinc').addEventListener('submit',async ev=>{ev.preventDefault();const E=ev.target.elements;
+  const amount=num(E.amount.value);if(!amount){toast('금액 입력 필요.');return}
+  const d={desc:E.desc.value.trim(),amount,who:E.who.value||'p1',memo:E.memo.value.trim(),at:Date.now()};
+  if(db&&await put(db.collection('quickInc').doc(),d)){$('#ov-q').hidden=true;toast('빠른 부가수입 버튼 저장함.')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#ov').hidden=true});
 $('#toast-b').addEventListener('click',()=>{if(undoFn)undoFn();$('#toast').hidden=true;undoFn=null});
 $('#prev').addEventListener('click',()=>setMonth(addM(S.month,-1)));
@@ -514,11 +596,16 @@ function firebaseDB(cfg){
     if(!res.ok)throw new Error('HTTP '+res.status);
     return res.json();
   }
+  let lastSnapStr='';
   async function poll(){
     try{
       const snap=await req('');
-      window.__FB_CACHE=snap||{};
-      Object.keys(subs).forEach(emit);
+      const nextStr=JSON.stringify(snap||{});
+      if(nextStr!==lastSnapStr){
+        lastSnapStr=nextStr;
+        window.__FB_CACHE=snap||{};
+        Object.keys(subs).forEach(emit);
+      }
       status('');
     }catch(e){status('Firebase 연결 확인 필요.')}
   }
@@ -567,6 +654,7 @@ function firebaseDB(cfg){
   db.doc('settings/main').onSnapshot(s=>{if(s.exists){const d=s.data();S.names={p1:d.p1||'범',p2:d.p2||'파트너'};S.cats=Array.isArray(d.cats)&&d.cats.length?d.cats.map(String):DEF.slice();S.cards=Array.isArray(d.cards)?d.cards.map(String):DEFC.slice();S.methods=Array.isArray(d.methods)?d.methods.map(String):DEFM.slice()}fillStatic();render()},()=>{});
   db.collection('fixed').onSnapshot(s=>{S.fixed=s.docs.map(d=>({...d.data(),id:d.id}));fillStatic();render()},()=>status('고정 항목을 불러오지 못함.'));
   db.collection('savings').onSnapshot(s=>{S.savings=s.docs.map(d=>({...d.data(),id:d.id}));fillStatic();render()},()=>status('저금 내역을 불러오지 못함.'));
+  db.collection('quickInc').onSnapshot(s=>{S.quickInc=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.at||0)-(b.at||0));renderInc()},()=>{});
   subEntries();
 })();
 }
